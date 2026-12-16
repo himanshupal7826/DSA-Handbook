@@ -3,77 +3,338 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>zariya.in — Engineering Handbooks</title>
-<meta name="description" content="zariya.in — comprehensive, interview-focused engineering handbooks: DSA Patterns, Django, Go, System Design, Docker, Kubernetes, NumPy/Pandas, and SQL.">
+<meta name="description" content="Interview-focused engineering handbooks by tool: DSA, system design, Go, Django, REST, gRPC, Kafka, SQL, Cassandra, Redis, Docker, Kubernetes, Pandas and AI.">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" type="image/png" href="assets/images/03_favicon.png">
 <link rel="apple-touch-icon" href="assets/images/02_app_icon.png">
 <script>(function(){var m=localStorage.getItem("dsa-theme")||"auto";var d=m==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme",d);})();</script>
+<!-- Generated from tools/portal_template.html by tools/build_portal.py. Do not edit index.html directly. -->
 <style>
-  .portal-hero{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--border-soft);border-radius:20px;padding:44px 36px;margin:24px auto;max-width:1100px;text-align:center}
-  .portal-hero .hero-logo{display:inline-block;background:#fff;border-radius:18px;padding:18px 26px;box-shadow:var(--shadow-lg);margin-bottom:18px}
-  .portal-hero .hero-logo img{display:block;width:min(380px,72vw);height:auto}
-  .portal-hero p{color:var(--text-soft);font-size:17px;max-width:680px;margin:0 auto}
-  .portal-top .brand-logo{height:30px;width:auto;background:#fff;border-radius:7px;padding:3px 7px;box-shadow:var(--shadow);display:block}
-  .portal-wrap{max-width:1100px;margin:0 auto;padding:0 24px 80px}
-  .portal-search{max-width:560px;margin:22px auto 0;position:relative}
-  .portal-search input{width:100%;padding:13px 18px 13px 44px;border:1px solid var(--border);border-radius:999px;background:var(--bg-alt);color:var(--text);font-size:15px;outline:none}
-  .portal-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .portal-search .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-faint)}
-  .hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:26px}
-  .hb-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:16px;padding:24px;display:block;color:var(--text);transition:transform .12s,box-shadow .12s,border-color .12s;position:relative;overflow:hidden}
-  .hb-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent);text-decoration:none}
-  .hb-card .hb-icon{font-size:34px}
-  .hb-card h3{margin:12px 0 6px;font-size:19px}
-  .hb-card p{margin:0;color:var(--text-soft);font-size:13.5px;line-height:1.5}
-  .hb-card .hb-meta{margin-top:14px;font-size:12px;color:var(--accent);font-weight:700}
-  .hb-card .hb-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
-  .portal-top{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:16px 24px}
-  .portal-foot{text-align:center;color:var(--text-faint);font-size:13px;padding:30px 0}
+  .p-top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+  .p-top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+  .p-logo{flex:none;display:block}
+  .p-logo img{display:block;height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 7px}
+  .p-search{flex:1;max-width:620px;margin:0 auto;position:relative}
+  .p-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-soft);pointer-events:none}
+  .p-search input{width:100%;height:44px;padding:0 44px;border:1px solid var(--border);border-radius:10px;background:var(--bg-alt);color:var(--text);font:inherit;font-size:16px}
+  .p-search input::placeholder{color:var(--text-soft);opacity:1}
+  .p-search input::-webkit-search-cancel-button{display:none}
+  .p-search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .p-search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:12px var(--mono);color:var(--text-soft);border:1px solid var(--border);border-radius:5px;padding:1px 7px;pointer-events:none}
+  .p-clear{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--text-soft);font-size:20px;cursor:pointer}
+  .p-top .theme-switch{flex:none}
+
+  .p-layout{max-width:1180px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px}
+  .p-rail{position:sticky;top:69px;align-self:start;padding-top:36px}
+  .p-rail ul{list-style:none;margin:0;padding:0}
+  .p-rail a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--text-soft);font-size:14.5px;font-weight:500}
+  .p-rail a:hover{background:var(--bg-alt);color:var(--text);text-decoration:none}
+  .p-rail a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:650}
+  .p-rail .n{font-size:13px;font-variant-numeric:tabular-nums}
+
+  .p-main{padding-top:36px;min-width:0}
+  .p-main h1{font-size:28px;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+  .p-lead{margin:0;color:var(--text-soft)}
+  .group{margin-top:40px;scroll-margin-top:92px}
+  .group h2{font-size:20px;line-height:1.3;margin:0;padding:0;border:0}
+  .group-desc{margin:2px 0 14px;color:var(--text-soft);font-size:15px}
+  .hb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
+  .hb-grid li{display:flex}
+  .hb-card{flex:1;min-width:0;display:flex;gap:14px;padding:16px;background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;color:var(--text);transition:border-color .15s,background-color .15s}
+  .hb-card:hover{border-color:var(--accent);background:var(--bg-alt);text-decoration:none}
+  .hb-icon{flex:none;font-size:26px;line-height:1.2}
+  .hb-body{flex:1;min-width:0;display:flex;flex-direction:column}
+  .hb-name{font-weight:650;font-size:16.5px;line-height:1.35}
+  .hb-text{color:var(--text-soft);font-size:14px;line-height:1.45;margin:3px 0 10px}
+  .hb-meta{margin-top:auto;font-size:13px;color:var(--text-soft);font-variant-numeric:tabular-nums}
+  .hb-bar{display:block;height:4px;margin-top:6px;border-radius:2px;background:var(--border);overflow:hidden}
+  .hb-bar i{display:block;height:100%;background:var(--green)}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 0;font-size:14.5px}
+  .tools span{color:var(--text-soft)}
+  .tools a{display:inline-flex;align-items:center;min-height:40px}
+
+  .res-status{margin:0 0 4px;color:var(--text-soft)}
+  .res-group{margin-top:26px}
+  .res-group h2{font-size:16px;margin:0 0 8px;padding:0;border:0}
+  .res-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .res-list li+li{border-top:1px solid var(--border-soft)}
+  .res-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:8px 14px;color:var(--text);font-size:15px;line-height:1.4}
+  .res-list a:hover{background:var(--bg-alt);text-decoration:none}
+  .res-list .cat{flex:none;max-width:45%;color:var(--text-soft);font-size:13px;text-align:right}
+  .res-more{margin-top:4px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--accent);font:inherit;font-size:14.5px;cursor:pointer}
+  .res-more:hover{text-decoration:underline}
+  .p-foot{max-width:1180px;margin:0 auto;padding:20px 24px 36px;color:var(--text-soft);font-size:14px;border-top:1px solid var(--border-soft)}
+  .p-main a:focus-visible,.p-top a:focus-visible,.p-top button:focus-visible,.p-rail a:focus-visible,.res-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .res-list a:focus-visible,.p-rail a:focus-visible{outline-offset:-2px}
+  [hidden]{display:none!important}
+
+  @media (max-width:860px){
+    .p-top{position:static;border-bottom:0}
+    .p-top-in{flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 16px 8px}
+    .p-search{order:3;flex:1 0 100%;max-width:none}
+    .p-search kbd{display:none}
+    .p-layout{display:block;padding:0 16px 48px}
+    .p-rail{top:0;z-index:10;margin:0 -16px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--border)}
+    .p-rail ul{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+    .p-rail ul::-webkit-scrollbar{display:none}
+    .p-rail a{white-space:nowrap;border:1px solid var(--border)}
+    .p-rail a[aria-current]{border-color:var(--accent)}
+    .p-main{padding-top:22px}
+    .p-main h1{font-size:24px}
+    .group{margin-top:32px;scroll-margin-top:78px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hb-card{transition:none}}
 </style>
 </head>
 <body>
-<div class="portal-top">
-  <a href="index.html" style="display:flex;align-items:center"><img class="brand-logo" src="assets/images/01_horizontal_logo.png" alt="Zariya"></a>
-  <div class="theme-switch" id="theme-switch"></div>
-</div>
-
-<div class="portal-hero">
-  <div class="hero-logo"><img src="assets/images/01_horizontal_logo.png" alt="Zariya — The Pathway to Engineering Mastery"></div>
-  <p>Comprehensive, interview-focused engineering handbooks. 753+ deep-dive topics across 16 subjects — patterns, recognition signals, production-grade code, and practice. Pick a handbook to begin.</p>
-  <div class="portal-search">
-    <span class="si">🔍</span>
-    <input id="hb-search" type="text" placeholder="Search handbooks (e.g. docker, sql, dijkstra, caching)…" autocomplete="off">
+<header class="p-top"><div class="p-top-in">
+  <a class="p-logo" href="index.html"><img src="assets/images/01_horizontal_logo.png" alt="Zariya home"></a>
+  <div class="p-search" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" aria-label="Search all handbooks and topics" placeholder="Search tools and topics" autocomplete="off" spellcheck="false">
+    <kbd id="q-key" aria-hidden="true">/</kbd>
+    <button class="p-clear" id="q-clear" type="button" aria-label="Clear search" hidden>×</button>
   </div>
-</div>
+  <div class="theme-switch" id="theme-switch"></div>
+</div></header>
 
-<div class="portal-wrap">
-  <div class="hb-grid" id="hb-grid"></div>
-  <div class="portal-foot">zariya.in · built for engineers preparing for Software / Senior / Staff / FAANG interviews · open <code>index.html</code> to start</div>
+<div class="p-layout">
+  <nav class="p-rail" id="rail" aria-label="Handbook categories"><ul>
+<li><a href="#interview">Interview Core <span class="n">2</span></a></li>
+<li><a href="#backend">Backend Technologies <span class="n">5</span></a></li>
+<li><a href="#databases">Databases &amp; Caching <span class="n">4</span></a></li>
+<li><a href="#devops">DevOps &amp; Containers <span class="n">2</span></a></li>
+<li><a href="#ai-data">AI &amp; Data <span class="n">3</span></a></li>
+  </ul></nav>
+
+  <main class="p-main">
+    <div id="browse">
+      <h1>Engineering handbooks, organized by tool</h1>
+      <p class="p-lead">16 handbooks and 753 topics for interviews and production work.</p>
+
+      <section class="group" id="continue" aria-labelledby="continue-h" hidden>
+        <h2 id="continue-h">Continue learning</h2>
+        <p class="group-desc">Your next unread topic in each handbook you’ve started.</p>
+        <ul class="hb-grid" id="continue-grid"></ul>
+      </section>
+
+<section class="group" id="interview" aria-labelledby="interview-h">
+<h2 id="interview-h">Interview Core</h2>
+<p class="group-desc">Problem solving and architecture rounds, whatever your stack.</p>
+<ul class="hb-grid">
+<li><a class="hb-card" href="dsa.html" data-id="dsa"><span class="hb-icon" aria-hidden="true">🧠</span><span class="hb-body"><span class="hb-name">DSA Patterns</span><span class="hb-text">Algorithm and data-structure patterns with LeetCode sets</span><span class="hb-meta">100 topics</span></span></a></li>
+<li><a class="hb-card" href="system-design/index.html" data-id="system-design"><span class="hb-icon" aria-hidden="true">🏛️</span><span class="hb-body"><span class="hb-name">System Design</span><span class="hb-text">Scaling, storage, consistency, reliability and case studies</span><span class="hb-meta">40 topics</span></span></a></li>
+</ul>
+<p class="tools"><span>DSA practice:</span> <a href="daily-practice.html">Daily practice</a> <a href="pattern-selector.html">Pattern selector</a> <a href="journey.html">30-day journey</a> <a href="interview.html">Interview mode</a> <a href="night-revision.html">Night revision</a></p></section>
+
+<section class="group" id="backend" aria-labelledby="backend-h">
+<h2 id="backend-h">Backend Technologies</h2>
+<p class="group-desc">Languages, frameworks, APIs and messaging.</p>
+<ul class="hb-grid">
+<li><a class="hb-card" href="go/index.html" data-id="go"><span class="hb-icon" aria-hidden="true">🐹</span><span class="hb-body"><span class="hb-name">Go</span><span class="hb-text">Fundamentals, concurrency, memory, production services</span><span class="hb-meta">129 topics</span></span></a></li>
+<li><a class="hb-card" href="django/index.html" data-id="django"><span class="hb-icon" aria-hidden="true">🎸</span><span class="hb-body"><span class="hb-name">Django</span><span class="hb-text">Models and ORM, DRF, auth, async, testing, deployment</span><span class="hb-meta">40 topics</span></span></a></li>
+<li><a class="hb-card" href="rest-api/index.html" data-id="rest-api"><span class="hb-icon" aria-hidden="true">🔌</span><span class="hb-body"><span class="hb-name">REST API</span><span class="hb-text">Resource design, security, versioning, OpenAPI, gateways</span><span class="hb-meta">46 topics</span></span></a></li>
+<li><a class="hb-card" href="grpc-golang/index.html" data-id="grpc-golang"><span class="hb-icon" aria-hidden="true">🔗</span><span class="hb-body"><span class="hb-name">gRPC with Go</span><span class="hb-text">Protobuf, streaming, interceptors, mTLS, load balancing</span><span class="hb-meta">30 topics</span></span></a></li>
+<li><a class="hb-card" href="messaging/index.html" data-id="messaging"><span class="hb-icon" aria-hidden="true">📨</span><span class="hb-body"><span class="hb-name">Kafka &amp; RabbitMQ</span><span class="hb-text">Queues, exchanges, partitions, delivery guarantees, streams</span><span class="hb-meta">30 topics</span></span></a></li>
+</ul>
+</section>
+
+<section class="group" id="databases" aria-labelledby="databases-h">
+<h2 id="databases-h">Databases &amp; Caching</h2>
+<p class="group-desc">Query, model, scale and cache your data.</p>
+<ul class="hb-grid">
+<li><a class="hb-card" href="sql/index.html" data-id="sql"><span class="hb-icon" aria-hidden="true">🗄️</span><span class="hb-body"><span class="hb-name">SQL</span><span class="hb-text">Queries, joins, window functions, indexes, transactions</span><span class="hb-meta">36 topics</span></span></a></li>
+<li><a class="hb-card" href="database-design/index.html" data-id="database-design"><span class="hb-icon" aria-hidden="true">🗃️</span><span class="hb-body"><span class="hb-name">Database Design</span><span class="hb-text">MVCC, replication, sharding, recovery, real-world designs</span><span class="hb-meta">40 topics</span></span></a></li>
+<li><a class="hb-card" href="cassandra/index.html" data-id="cassandra"><span class="hb-icon" aria-hidden="true">💠</span><span class="hb-body"><span class="hb-name">Apache Cassandra</span><span class="hb-text">CQL, query-first modeling, consistency, compaction, operations</span><span class="hb-meta">46 topics</span></span></a></li>
+<li><a class="hb-card" href="redis-caching/index.html" data-id="redis-caching"><span class="hb-icon" aria-hidden="true">⚡</span><span class="hb-body"><span class="hb-name">Redis Caching</span><span class="hb-text">Cache patterns, invalidation, stampedes, Sentinel, Cluster</span><span class="hb-meta">30 topics</span></span></a></li>
+</ul>
+</section>
+
+<section class="group" id="devops" aria-labelledby="devops-h">
+<h2 id="devops-h">DevOps &amp; Containers</h2>
+<p class="group-desc">Package, ship and run applications.</p>
+<ul class="hb-grid">
+<li><a class="hb-card" href="docker/index.html" data-id="docker"><span class="hb-icon" aria-hidden="true">🐳</span><span class="hb-body"><span class="hb-name">Docker</span><span class="hb-text">Images, multi-stage builds, networking, volumes, Compose</span><span class="hb-meta">30 topics</span></span></a></li>
+<li><a class="hb-card" href="kubernetes/index.html" data-id="kubernetes"><span class="hb-icon" aria-hidden="true">☸️</span><span class="hb-body"><span class="hb-name">Kubernetes</span><span class="hb-text">Pods, deployments, ingress, storage, autoscaling, RBAC</span><span class="hb-meta">30 topics</span></span></a></li>
+</ul>
+</section>
+
+<section class="group" id="ai-data" aria-labelledby="ai-data-h">
+<h2 id="ai-data-h">AI &amp; Data</h2>
+<p class="group-desc">From data analysis to production AI agents.</p>
+<ul class="hb-grid">
+<li><a class="hb-card" href="numpy-pandas/index.html" data-id="numpy-pandas"><span class="hb-icon" aria-hidden="true">🐼</span><span class="hb-body"><span class="hb-name">NumPy &amp; Pandas</span><span class="hb-text">Arrays, broadcasting, DataFrames, groupby, time series</span><span class="hb-meta">31 topics</span></span></a></li>
+<li><a class="hb-card" href="ai-engineering/index.html" data-id="ai-engineering"><span class="hb-icon" aria-hidden="true">🤖</span><span class="hb-body"><span class="hb-name">AI Engineering</span><span class="hb-text">ML, deep learning, LLMs, RAG, agents, fine-tuning, MLOps</span><span class="hb-meta">46 topics</span></span></a></li>
+<li><a class="hb-card" href="ai-automation/index.html" data-id="ai-automation"><span class="hb-icon" aria-hidden="true">🦾</span><span class="hb-body"><span class="hb-name">AI Automation</span><span class="hb-text">n8n, LangChain, LangGraph, MCP, bots, deployment with Python</span><span class="hb-meta">49 topics</span></span></a></li>
+</ul>
+</section>
+    </div>
+    <div id="results" hidden>
+      <p class="res-status" id="res-status" role="status"></p>
+      <div id="res-body"></div>
+    </div>
+  </main>
 </div>
+<footer class="p-foot">zariya.in: handbooks for Software, Senior and Staff engineering interviews.</footer>
 
 <script src="assets/js/theme.js"></script>
+<script src="assets/js/patterns-data.js"></script>
+<script src="assets/js/portal-index.js"></script>
 <script>
-var CARDS = [{"id": "dsa", "name": "DSA Patterns Handbook", "icon": "🧠", "tagline": "100 algorithm & data-structure patterns for FAANG interviews and competitive programming.", "count": 100, "categories": 15, "href": "dsa.html", "tags": ["algorithms", "data structures", "leetcode", "interview"]}, {"id": "django", "name": "Django Handbook", "icon": "🎸", "tagline": "Beginner → Expert. Master Django for backend interviews and production: request lifecycle, URLs, views, templates, forms, admin, models and the ORM in depth, query optimization, transactions, migrations, middleware, signals, Django REST Framework, auth and security, caching, async/ASGI, Celery, Channels, testing, scaling and deployment, internals — plus the most-asked interview questions, an ORM coding round and design rounds.", "count": 40, "categories": 9, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "django/index.html", "tags": ["_meta", "abstract", "abstractbaseuser", "abstractuser", "action", "actions", "admin", "aggregate"]}, {"id": "go", "name": "Go Engineering Handbook", "icon": "🐹", "tagline": "Master Go for production systems and FAANG interviews — fundamentals, concurrency, memory & performance, backend engineering, advanced patterns, production operations, interview banks, and real case studies.", "count": 129, "categories": 8, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "go/index.html", "tags": ["%w", "&", "*", "-race", "...", "12-factor", ":=", "ACID"]}, {"id": "system-design", "name": "System Design Handbook", "icon": "🏛️", "tagline": "Beginner → Senior → Staff. Master system design for FAANG interviews: networking, storage, caching, queues, consistency, consensus, and 9 real architecture case studies — with diagrams and a listen mode.", "count": 40, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "system-design/index.html", "tags": ["2pc", "429", "abr", "acid", "anycast", "api", "api design", "api gateway"]}, {"id": "docker", "name": "Docker Handbook", "icon": "🐳", "tagline": "Beginner → Senior. Master Docker for interviews and production: images & layers, Dockerfiles, multi-stage builds, networking, volumes, security, Compose, and hands-on labs — with diagrams and a listen mode.", "count": 30, "categories": 7, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "docker/index.html", "tags": ["--env-file", "--memory", "--mount", "-p", "12-factor", "alpine", "apparmor", "artifact"]}, {"id": "kubernetes", "name": "Kubernetes Handbook", "icon": "☸️", "tagline": "Beginner → Senior. Master Kubernetes for interviews and production: pods, deployments, services, ingress, storage, scheduling, autoscaling, RBAC, operators, and hands-on labs — with diagrams and a listen mode.", "count": 30, "categories": 7, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "kubernetes/index.html", "tags": ["access modes", "adapter", "agent", "ambassador", "annotation", "anti-affinity", "api extension", "api server"]}, {"id": "numpy-pandas", "name": "NumPy & Pandas Handbook", "icon": "🐼", "tagline": "Beginner → Senior. Master NumPy & Pandas for data & ML interviews: arrays, broadcasting, vectorization, DataFrames, groupby, merges, time series, performance, and data challenges — with diagrams and a listen mode.", "count": 31, "categories": 6, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "numpy-pandas/index.html", "tags": ["@", "C order", "accumulate", "agg", "aggregate", "aggregation", "analysis", "apply"]}, {"id": "sql", "name": "SQL Handbook", "icon": "🗄️", "tagline": "Beginner → Senior. Master relational databases for interviews and production: queries, joins, window functions, indexing, query plans, transactions, schema design, and classic interview problems — with diagrams and a listen mode.", "count": 36, "categories": 6, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "sql/index.html", "tags": ["->>", "1nf", "2nf", "3nf", "abstraction", "access patterns", "acid", "aggregate"]}, {"id": "ai-engineering", "name": "AI Engineering Handbook", "icon": "🤖", "tagline": "Absolute beginner → senior AI engineer. The complete path: Python & math foundations, classical ML, deep learning, transformers, LLMs, RAG, agents, MCP, fine-tuning, inference optimization, MLOps, and production AI system design — with diagrams, interview banks, and a listen mode.", "count": 46, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "ai-engineering/index.html", "tags": ["accuracy", "activation", "adam", "adapter", "agent", "agi", "ai security", "ai winter"]}, {"id": "cassandra", "name": "Apache Cassandra Handbook", "icon": "💠", "tagline": "Beginner → Senior. Master Apache Cassandra end to end: CQL and query-first data modeling, the ring, replication and tunable consistency, write/read paths, compaction and tombstones, repair, multi-DC operations, JVM tuning, security, drivers, and production system design — with diagrams, interview banks, and a listen mode.", "count": 46, "categories": 9, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "cassandra/index.html", "tags": ["access patterns", "aggregate", "alerting", "allow filtering", "analytics", "anti-entropy", "anti-patterns", "apple"]}, {"id": "rest-api", "name": "REST API Handbook", "icon": "🔌", "tagline": "Beginner → Senior. Design, secure, scale and ship production REST APIs: HTTP and REST constraints, resource and URI design, status codes, pagination, OAuth 2.0 and JWT, OWASP API security, caching, idempotency, versioning, OpenAPI contracts, testing, gateways, observability, and API system design — with diagrams, interview banks, and a listen mode.", "count": 46, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "rest-api/index.html", "tags": ["200", "201", "202 accepted", "204", "207", "3.1", "304", "400"]}, {"id": "grpc-golang", "name": "gRPC with Go Handbook", "icon": "🔗", "tagline": "Beginner → Principal. Build, secure, observe and scale production gRPC services in Golang: HTTP/2 transport, Protocol Buffers, all four RPC patterns, protoc and buf toolchains, servers and clients, interceptors, mTLS and JWT auth, the rich error model, reflection and health checks, bufconn testing, OpenTelemetry, load balancing and Kubernetes deployment — with diagrams, runnable Go code, interview banks and a listen mode.", "count": 30, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "grpc-golang/index.html", "tags": ["BadRequest", "ClientConn", "CloseSend", "DialContext", "ErrorInfo", "GracefulStop", "MaxConcurrentStreams", "PerRPCCredentials"]}, {"id": "redis-caching", "name": "Caching with Redis Handbook", "icon": "⚡", "tagline": "Beginner → Principal. Design, build, secure and operate production caches with Redis: the caching cost model, cache-aside and write-through patterns, TTL and invalidation, stampede/penetration/avalanche protection, data structures for caching, Lua and pipelining, distributed locks, persistence, replication, Sentinel and Cluster, client-side caching, observability and cache system design — with diagrams, runnable code, interview banks and a listen mode.", "count": 30, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "redis-caching/index.html", "tags": ["acl", "active expiration", "adaptive ttl", "aof", "appendfsync", "architecture", "ask", "async write"]}, {"id": "messaging", "name": "Kafka & RabbitMQ Handbook", "icon": "📨", "tagline": "Beginner → Principal. Design, build, secure and operate production messaging systems with Apache Kafka and RabbitMQ: async decoupling, queues vs pub/sub vs the log, AMQP exchanges and routing, Kafka partitions and the commit log, delivery semantics, exactly-once, ordering and idempotency, dead-letter and retries, replication and HA, Kafka Streams and Connect, schema registries, monitoring and consumer lag, tuning, security, and messaging system design — with diagrams, runnable code, interview banks and a listen mode.", "count": 30, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced"], "href": "messaging/index.html", "tags": ["acknowledgement", "acks", "acl", "aggregation", "alerting", "amqp", "append-only", "architecture"]}, {"id": "database-design", "name": "Database Design Handbook", "icon": "🗃️", "tagline": "Beginner → Expert. The sequel to the SQL Handbook: how databases really work and how to design them for production — engine architecture, storage, MVCC, locking, isolation, WAL and crash recovery, replication, consistency models, partitioning, sharding, distributed transactions, CAP, consensus, multi-region, high availability, caching, capacity planning, bottleneck diagnosis, monitoring, backups, zero-downtime migrations — plus 10 real-world database design case studies.", "count": 40, "categories": 10, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "database-design/index.html", "tags": ["2pc", "alerting", "amplification", "ap", "archiving", "aries", "asynchronous", "atomic update"]}, {"id": "ai-automation", "name": "AI Automation with Python Handbook", "icon": "🦾", "tagline": "From LLM APIs to production agents. Build, deploy and monitor real AI automations with Python and n8n: prompts, structured outputs, tool calling, embeddings, OpenAI/Claude/Gemini/Groq, LiteLLM, Ollama, n8n, Make, Zapier, LangChain, RAG and vector databases, LangGraph, CrewAI, agent SDKs, MCP and A2A, Gmail/Slack/WhatsApp bots, browser and voice agents, Celery/Prefect/Temporal, Streamlit, Docker, Langfuse, evals, and LLM security — with mini projects, Mermaid and SVG diagrams, and a capstone.", "count": 49, "categories": 11, "levels": ["Beginner", "Intermediate", "Advanced", "Expert"], "href": "ai-automation/index.html", "tags": ["12 weeks", "a2a", "ag2", "agent card", "agent loop", "agent-to-agent", "agents", "ai agent node"]}];
-function render(filter){
-  filter = (filter||"").toLowerCase();
-  var grid = document.getElementById("hb-grid");
-  var list = CARDS.filter(function(c){
-    if(!filter) return true;
-    return (c.name+" "+c.tagline+" "+(c.tags||[]).join(" ")).toLowerCase().indexOf(filter)!==-1;
+(function(){
+  var CARDS = [{"id":"dsa","icon":"🧠","title":"DSA Patterns","text":"Algorithm and data-structure patterns with LeetCode sets","count":100,"href":"dsa.html"},{"id":"system-design","icon":"🏛️","title":"System Design","text":"Scaling, storage, consistency, reliability and case studies","count":40,"href":"system-design/index.html"},{"id":"go","icon":"🐹","title":"Go","text":"Fundamentals, concurrency, memory, production services","count":129,"href":"go/index.html"},{"id":"django","icon":"🎸","title":"Django","text":"Models and ORM, DRF, auth, async, testing, deployment","count":40,"href":"django/index.html"},{"id":"rest-api","icon":"🔌","title":"REST API","text":"Resource design, security, versioning, OpenAPI, gateways","count":46,"href":"rest-api/index.html"},{"id":"grpc-golang","icon":"🔗","title":"gRPC with Go","text":"Protobuf, streaming, interceptors, mTLS, load balancing","count":30,"href":"grpc-golang/index.html"},{"id":"messaging","icon":"📨","title":"Kafka & RabbitMQ","text":"Queues, exchanges, partitions, delivery guarantees, streams","count":30,"href":"messaging/index.html"},{"id":"sql","icon":"🗄️","title":"SQL","text":"Queries, joins, window functions, indexes, transactions","count":36,"href":"sql/index.html"},{"id":"database-design","icon":"🗃️","title":"Database Design","text":"MVCC, replication, sharding, recovery, real-world designs","count":40,"href":"database-design/index.html"},{"id":"cassandra","icon":"💠","title":"Apache Cassandra","text":"CQL, query-first modeling, consistency, compaction, operations","count":46,"href":"cassandra/index.html"},{"id":"redis-caching","icon":"⚡","title":"Redis Caching","text":"Cache patterns, invalidation, stampedes, Sentinel, Cluster","count":30,"href":"redis-caching/index.html"},{"id":"docker","icon":"🐳","title":"Docker","text":"Images, multi-stage builds, networking, volumes, Compose","count":30,"href":"docker/index.html"},{"id":"kubernetes","icon":"☸️","title":"Kubernetes","text":"Pods, deployments, ingress, storage, autoscaling, RBAC","count":30,"href":"kubernetes/index.html"},{"id":"numpy-pandas","icon":"🐼","title":"NumPy & Pandas","text":"Arrays, broadcasting, DataFrames, groupby, time series","count":31,"href":"numpy-pandas/index.html"},{"id":"ai-engineering","icon":"🤖","title":"AI Engineering","text":"ML, deep learning, LLMs, RAG, agents, fine-tuning, MLOps","count":46,"href":"ai-engineering/index.html"},{"id":"ai-automation","icon":"🦾","title":"AI Automation","text":"n8n, LangChain, LangGraph, MCP, bots, deployment with Python","count":49,"href":"ai-automation/index.html"}];
+  var PER_BOOK = 5;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  // ---- topics of every handbook, in reading order ----
+  var TOPICS = {};
+  Object.keys(window.PORTAL_INDEX || {}).forEach(function(id){
+    TOPICS[id] = window.PORTAL_INDEX[id].map(function(t){
+      return {slug:t[0], name:t[1], cat:t[2], words:t[3], href:id+"/topic.html?p="+t[0]};
+    });
   });
-  if(!list.length){ grid.innerHTML = '<p class="muted">No handbook matches “'+filter+'”.</p>'; return; }
-  grid.innerHTML = list.map(function(c){
-    return '<a class="hb-card" href="'+c.href+'">'+
-      '<div class="hb-icon">'+c.icon+'</div>'+
-      '<h3>'+c.name+'</h3>'+
-      '<p>'+c.tagline+'</p>'+
-      '<div class="hb-meta">'+c.count+' topics · '+c.categories+' categories</div>'+
-      '<div class="hb-tags">'+(c.tags||[]).slice(0,5).map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
-      '</a>';
-  }).join("");
-}
-render("");
-document.getElementById("hb-search").addEventListener("input", function(e){ render(e.target.value); });
+  TOPICS.dsa = (window.DSA_PATTERNS || []).map(function(p){
+    return {slug:p.slug, name:p.name, cat:p.category, words:(p.keywords||[]).concat(p.leetcode||[]).join(" "), href:"pattern.html?p="+p.slug};
+  });
+
+  function cardHtml(c, href, text, meta, pct){
+    return '<li><a class="hb-card" href="'+esc(href)+'"><span class="hb-icon" aria-hidden="true">'+c.icon+'</span>'+
+      '<span class="hb-body"><span class="hb-name">'+esc(c.title)+'</span><span class="hb-text">'+esc(text)+'</span>'+
+      '<span class="hb-meta">'+esc(meta)+'</span>'+(pct==null?"":bar(pct))+'</span></a></li>';
+  }
+  function bar(pct){ return '<span class="hb-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'; }
+
+  // ---- progress (written by hb-progress.js, and progress.js for DSA) ----
+  function completed(id){
+    try { return (JSON.parse(localStorage.getItem(id==="dsa" ? "dsa-progress" : "zariya-progress-"+id)) || {}).completed || {}; }
+    catch(e){ return {}; }
+  }
+  function metaText(c){ return c.done ? c.done+" of "+c.count+" topics done" : c.count+" topics"; }
+  function showProgress(){
+    var started = [];
+    CARDS.forEach(function(c){
+      var done = completed(c.id), topics = TOPICS[c.id] || [];
+      var read = topics.filter(function(t){ return done[t.slug]; });
+      c.done = read.length;
+      c.pct = Math.round(c.done / c.count * 100);
+      var card = document.querySelector('.hb-card[data-id="'+c.id+'"]'), old = card.querySelector(".hb-bar");
+      card.querySelector(".hb-meta").textContent = metaText(c);
+      if(old) old.remove();
+      if(!c.done) return;
+      card.querySelector(".hb-body").insertAdjacentHTML("beforeend", bar(c.pct));
+      var next = topics.filter(function(t){ return !done[t.slug]; })[0];
+      var last = read.map(function(t){ return typeof done[t.slug]==="string" ? done[t.slug] : ""; }).sort().pop();
+      if(next) started.push({c:c, next:next, last:last});
+    });
+    started.sort(function(a,b){ return a.last<b.last ? 1 : a.last>b.last ? -1 : b.c.pct-a.c.pct; });
+    $("continue").hidden = !started.length;
+    $("continue-grid").innerHTML = started.slice(0,3).map(function(s){
+      return cardHtml(s.c, s.next.href, "Next: "+s.next.name, metaText(s.c), s.c.pct);
+    }).join("");
+  }
+
+  // ---- search: every word must match; words match from their start ----
+  function matcher(word){
+    function starts(w){ return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")); }
+    var re = starts(word), stem = word.replace(/(ing|es|s)$/,""); // "indexing" also finds "indexes"
+    var loose = stem!==word && stem.length>3 ? starts(stem) : null;
+    return function(text){ return re.test(text) ? 2 : (word.length>3 && text.indexOf(word)!==-1) || (loose && loose.test(text)) ? 1 : 0; };
+  }
+  function score(tests, name, words, context){
+    var total = 0, own = false;
+    for(var i=0;i<tests.length;i++){
+      var n = tests[i](name)*3, s = n || tests[i](words);
+      if(s) own = true; else if(!tests[i](context)) return 0;
+      total += s;
+    }
+    return own ? total : 0;
+  }
+  var expanded = {};
+  function rowHtml(t){ return '<li><a href="'+esc(t.href)+'"><span>'+esc(t.name)+'</span><span class="cat">'+esc(t.cat)+'</span></a></li>'; }
+  function search(){
+    var q = $("q").value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean), on = words.length>0;
+    $("browse").hidden = on; $("results").hidden = !on;
+    $("q-clear").hidden = !$("q").value; $("q-key").hidden = !!$("q").value;
+    try { // keep the query when the reader comes back from a topic
+      if(on) history.replaceState(null,"","#q="+encodeURIComponent(q));
+      else if(location.hash.indexOf("#q=")===0) history.replaceState(null,"",location.pathname+location.search);
+    } catch(e){}
+    spy();
+    if(!on) return;
+    var tests = words.map(matcher), books = [], groups = [], count = 0;
+    CARDS.forEach(function(c){
+      var title = c.title.toLowerCase();
+      var bs = score(tests, title, c.text.toLowerCase(), "");
+      if(bs) books.push({c:c, s:bs});
+      var hits = (TOPICS[c.id]||[]).map(function(t){
+        return {t:t, s:score(tests, t.name.toLowerCase(), t.words.toLowerCase(), title+" "+t.cat.toLowerCase())};
+      }).filter(function(h){ return h.s; }).sort(function(a,b){ return b.s-a.s; });
+      // topics of a handbook that itself matches the query come first
+      if(hits.length){ groups.push({c:c, hits:hits, s:hits[0].s + (bs || score(tests,title,"","") ? 10 : 0)}); count += hits.length; }
+    });
+    books.sort(function(a,b){ return b.s-a.s; }); groups.sort(function(a,b){ return b.s-a.s; });
+    var out = "";
+    if(books.length) out += '<section class="res-group"><h2>Handbooks</h2><ul class="hb-grid">'+
+      books.map(function(b){ return cardHtml(b.c, b.c.href, b.c.text, metaText(b.c), b.c.done ? b.c.pct : null); }).join("")+'</ul></section>';
+    groups.forEach(function(g){
+      var all = expanded[g.c.id], show = all ? g.hits : g.hits.slice(0,PER_BOOK);
+      out += '<section class="res-group"><h2>'+g.c.icon+' '+esc(g.c.title)+'</h2><ul class="res-list" id="res-'+g.c.id+'">'+show.map(function(h){ return rowHtml(h.t); }).join("")+'</ul>'+
+        (g.hits.length>show.length ? '<button class="res-more" type="button" data-book="'+g.c.id+'">Show all '+g.hits.length+' in '+esc(g.c.title)+'</button>' : '')+'</section>';
+    });
+    $("res-status").textContent = out ?
+      count+(count===1?" topic":" topics")+(books.length ? " and "+books.length+(books.length===1?" handbook":" handbooks") : "")+" for “"+q+"”" :
+      "Nothing matches “"+q+"”. Try a tool name such as Redis, or a concept such as indexing.";
+    $("res-body").innerHTML = out;
+  }
+  function clear(){ $("q").value = ""; expanded = {}; search(); }
+
+  $("q").addEventListener("input", function(){ expanded = {}; search(); if($("q").value) window.scrollTo({top:0, behavior:"instant"}); });
+  $("q-clear").addEventListener("click", function(){ clear(); $("q").focus(); });
+  $("res-body").addEventListener("click", function(e){
+    var b = e.target.closest(".res-more"); if(!b) return;
+    var id = b.dataset.book;
+    expanded[id] = true; search();
+    $("res-"+id).querySelectorAll("a")[PER_BOOK].focus();
+  });
+  document.addEventListener("keydown", function(e){
+    var input = $("q"), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if(e.key==="/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); input.focus(); input.select(); return; }
+    if($("results").hidden) return;
+    if(e.key==="Escape"){ clear(); input.focus(); return; }
+    var links = Array.prototype.slice.call($("res-body").querySelectorAll("a")), at = links.indexOf(document.activeElement);
+    if(e.key==="Enter" && document.activeElement===input && !e.isComposing && links[0]) links[0].click();
+    else if(e.key==="ArrowDown" && (at>-1 || document.activeElement===input)){ e.preventDefault(); if(links[at+1]) links[at+1].focus(); }
+    else if(e.key==="ArrowUp" && at>-1){ e.preventDefault(); (links[at-1]||input).focus(); }
+  });
+
+  // ---- category nav: leave search on click, mark the section in view ----
+  var nav = Array.prototype.slice.call($("rail").querySelectorAll("a")), current, picked;
+  nav.forEach(function(a){ a.addEventListener("click", function(){ if($("q").value) clear(); picked = a; spy(); }); });
+  // a clicked category stays marked until the reader scrolls: short last sections cannot reach the top
+  ["wheel","touchmove","keydown"].forEach(function(t){ window.addEventListener(t, function(){ picked = null; }, {passive:true}); });
+  function spy(){
+    var active = null;
+    if($("results").hidden){
+      var line = window.innerHeight*.35;
+      nav.forEach(function(a){ if($(a.hash.slice(1)).getBoundingClientRect().top <= line) active = a; });
+      if(window.scrollY>0 && window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-4) active = nav[nav.length-1];
+      if(picked) active = picked;
+    }
+    if(active===current) return;
+    current = active;
+    nav.forEach(function(a){ if(a===active) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+    var ul = $("rail").querySelector("ul");
+    if(active && ul.scrollWidth>ul.clientWidth) ul.scrollTo({left:active.parentNode.offsetLeft-ul.offsetLeft-16});
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  window.addEventListener("pageshow", showProgress); // also refreshes after the Back button
+
+  showProgress();
+  if(location.hash.indexOf("#q=")===0){ try { $("q").value = decodeURIComponent(location.hash.slice(3)); } catch(e){} }
+  search();
+})();
 </script>
 </body>
 </html>
