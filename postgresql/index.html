@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostgreSQL Handbook — zariya.in</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/png" href="../assets/images/03_favicon.png">
+<script>(function(){var m=localStorage.getItem("dsa-theme")||"auto";var d=m==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme",d);})();</script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar"></nav>
+<main class="main">
+  <section class="hero">
+    <h1>🐘 PostgreSQL Handbook</h1>
+    <p>Beginner → Expert. PostgreSQL from installation to production: psql, roles and configuration, JSONB, ranges and full-text search, upserts, PL/pgSQL, extensions and pgvector, index types, EXPLAIN, tuning, vacuum, locks and safe migrations, backups and PITR, replication, PgBouncer, monitoring and row-level security, with two hands-on labs.</p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-total">32</div><div class="l">Topics</div></div>
+      <div class="stat"><div class="n" id="s-done">0</div><div class="l">Completed</div></div>
+      <div class="stat"><div class="n" id="s-cat">8</div><div class="l">Categories</div></div>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" id="start-btn" href="#">▶ Start learning</a>
+      <a class="btn" href="journey.html">🗓️ 30-Day Journey</a>
+      <a class="btn" href="interview.html">🎤 Interview Mode</a>
+      <a class="btn" href="review.html">🔁 Review</a>
+      <a class="btn" href="../index.html">⌂ All handbooks</a>
+    </div>
+  </section><section style="margin:18px 0 8px"><p style="margin:0 0 10px">This handbook starts at installation and covers what is <strong>specific to PostgreSQL</strong>. Joins, GROUP BY, CTEs, window functions, normalization and isolation levels work the same everywhere, so learn those in the <a href="../sql/index.html">SQL Handbook</a>. For engine theory and system-level design, see <a href="../database-design/index.html">Database Design</a>.</p><p class="muted" style="margin:0 0 10px;font-size:14px">Written for PostgreSQL 17. Results shown under the SQL examples are real output from a PostgreSQL 17 server.</p><h3 style="margin:18px 0 8px">Learning path</h3><ol style="margin:0;padding-left:22px"><li><strong>Setup &amp; First Steps</strong> <span class="muted">· chapters 01–06</span></li><li><strong>Data Types</strong> <span class="muted">· chapters 07–10</span></li><li><strong>PostgreSQL SQL Features</strong> <span class="muted">· chapters 11–13</span></li><li><strong>Server-Side Programming</strong> <span class="muted">· chapters 14–16</span></li><li><strong>Performance</strong> <span class="muted">· chapters 17–21</span></li><li><strong>Storage &amp; Concurrency</strong> <span class="muted">· chapters 22–24</span></li><li><strong>Operations</strong> <span class="muted">· chapters 25–30</span></li><li><strong>Hands-On Labs</strong> <span class="muted">· chapters 31–32</span></li></ol></section>
+  <h2 class="section-title" id="dashboard"><span class="bar"></span>Your Progress</h2>
+  <div class="progress-bar"><span id="pbar" style="width:0%"></span></div>
+  <div class="muted" id="pmsg" style="font-size:13px;margin:6px 0 10px"></div>
+  <h2 class="section-title"><span class="bar"></span>Topics by Category</h2>
+  <div id="cat-sections"></div>
+</main>
+</div>
+<script src="../assets/js/theme.js"></script>
+<script src="data.js"></script>
+<script src="../assets/js/hb-progress.js"></script>
+<script src="../assets/js/hb-search.js"></script>
+<script src="../assets/js/markdown.js"></script>
+<script src="../assets/js/hb-listen.js"></script>
+<script src="content.js" onerror="window.HANDBOOK_CONTENT=window.HANDBOOK_CONTENT||{}"></script>
+<script src="../assets/js/hb-engine.js"></script>
+<script>
+DSAApp.initChrome(null);
+(function(){
+  var items = HANDBOOK.items;
+  document.getElementById("start-btn").href = "topic.html?p=" + items[0].slug;
+  // group by category preserving order
+  var cats = [];
+  items.forEach(function(p){ if(cats.indexOf(p.category)===-1) cats.push(p.category); });
+  var html = "";
+  cats.forEach(function(cat){
+    var inCat = items.filter(function(p){return p.category===cat;});
+    html += '<h3 style="margin:22px 0 10px">'+cat+'</h3><div class="card-grid">';
+    inCat.forEach(function(p){
+      html += '<a class="card" href="topic.html?p='+p.slug+'">'+
+        '<span class="badge lvl-'+p.level+'">'+p.level+'</span>'+
+        '<h3>'+String(p.id).padStart(2,"0")+'. '+p.name+'</h3>'+
+        '<p>'+p.summary+'</p></a>';
+    });
+    html += '</div>';
+  });
+  document.getElementById("cat-sections").innerHTML = html;
+  function refresh(){
+    var s = DSAProgress.stats();
+    document.getElementById("s-done").textContent = s.completed;
+    document.getElementById("pbar").style.width = s.pct+"%";
+    document.getElementById("pmsg").textContent = s.completed+" of "+s.total+" topics complete ("+s.pct+"%)";
+  }
+  refresh(); DSAProgress.onChange(refresh);
+})();
+</script>
+</body>
+</html>

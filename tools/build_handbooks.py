@@ -14,11 +14,12 @@ import ai_engineering_hb, cassandra_hb, rest_api_hb
 import grpc_golang_hb, redis_caching_hb, messaging_hb
 import database_design_hb
 import ai_automation_hb
+import postgresql_hb
 SPECS = [django_hb.SPEC, go_hb.SPEC, system_design_hb.SPEC, docker_hb.SPEC,
          k8s_hb.SPEC, numpy_pandas_hb.SPEC, sql_hb.SPEC, ai_engineering_hb.SPEC,
          cassandra_hb.SPEC, rest_api_hb.SPEC, grpc_golang_hb.SPEC, redis_caching_hb.SPEC,
          messaging_hb.SPEC, database_design_hb.SPEC,
-         ai_automation_hb.SPEC]
+         ai_automation_hb.SPEC, postgresql_hb.SPEC]
 
 for spec in SPECS:
     summary = hb_lib.build(spec, ROOT)

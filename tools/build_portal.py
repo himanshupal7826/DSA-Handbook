@@ -26,6 +26,7 @@ GROUPS = [
     ]),
     ("databases", "Databases & Caching", "Query, model, scale and cache your data.", [
         ("sql", "SQL", "Queries, joins, window functions, indexes, transactions"),
+        ("postgresql", "PostgreSQL", "Setup, JSONB, extensions, tuning, vacuum, backups, replication"),
         ("database-design", "Database Design", "MVCC, replication, sharding, recovery, real-world designs"),
         ("cassandra", "Apache Cassandra", "CQL, query-first modeling, consistency, compaction, operations"),
         ("redis-caching", "Redis Caching", "Cache patterns, invalidation, stampedes, Sentinel, Cluster"),

@@ -14,6 +14,7 @@ This folder is the **zariya.in** portal: a set of comprehensive, interview-focus
 | ☸️ Kubernetes | 30 | `kubernetes/` |
 | 🐼 NumPy & Pandas | 31 | `numpy-pandas/` |
 | 🗄️ SQL | 36 | `sql/` |
+| 🐘 PostgreSQL | 32 | `postgresql/` |
 | 🤖 AI Engineering | 46 | `ai-engineering/` |
 | 💠 Apache Cassandra | 46 | `cassandra/` |
 | 🔌 REST API | 46 | `rest-api/` |
