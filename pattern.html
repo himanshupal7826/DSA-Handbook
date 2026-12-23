@@ -6,6 +6,7 @@
   <title>Pattern — DSA Patterns Handbook</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/journey.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
   <link rel="icon" type="image/png" href="assets/images/03_favicon.png">
   <script>(function(){var m=localStorage.getItem("dsa-theme")||"auto";var d=m==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme",d);})();</script>
 </head>
@@ -38,11 +39,13 @@
   <script src="assets/js/patterns-data.js"></script>
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/progress.js"></script>
+  <script src="assets/js/srs.js"></script>
   <script src="assets/js/search.js"></script>
   <script src="assets/js/markdown.js"></script>
   <script src="assets/js/hb-listen.js"></script>
   <script src="assets/js/content.js" onerror="window.DSA_CONTENT=window.DSA_CONTENT||{}"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/solutions/index.js" onerror="window.DSA_SOLUTION_INDEX=[]"></script>
   <script src="assets/js/journey.js"></script>
   <script src="assets/js/pattern-extras.js"></script>
   <script>
@@ -80,12 +83,39 @@
           '<button class="btn ' + (done ? "done" : "") + '" id="b-done">' + (done ? "✓ Completed" : "Mark Complete") + '</button>' +
           '<button class="btn" id="b-mark">' + (marked ? "★ Bookmarked" : "☆ Bookmark") + '</button>' +
           '<a class="btn watch" href="' + vurl + '" target="_blank" rel="noopener" title="Free videos for this pattern on YouTube">📺 Watch</a>' +
-          '<button class="btn" id="b-rev" title="Cycle revision status">' + revLabel + '</button>';
-        document.getElementById("b-done").onclick = function () { DSAProgress.toggleComplete(slug); refresh(); };
+          '<button class="btn" id="b-rev" title="Cycle revision status">' + revLabel + '</button>' +
+          explorerBtn() + revisionBtn();
+        document.getElementById("b-done").onclick = function () {
+          var nowDone = DSAProgress.toggleComplete(slug);
+          // Completing a pattern = learning it: start its spaced-revision schedule (never auto-mastered).
+          if (nowDone && window.DSARevision && !DSARevision.isLearned(slug)) DSARevision.markLearned(slug, { source: "completed" });
+          refresh();
+        };
+        var bl = document.getElementById("b-learn");
+        if (bl) bl.onclick = function () { DSARevision.markLearned(slug, { source: "pattern-page" }); refresh(); };
         document.getElementById("b-mark").onclick = function () { DSAProgress.toggleBookmark(slug); refresh(); };
         document.getElementById("b-rev").onclick = function () { DSAProgress.cycleRevision(slug); refresh(); };
       }
       refresh();
+      if (window.DSARevision) DSARevision.onChange(refresh);
+    }
+
+    // Solution Explorer: guided brute → better → optimal journeys for this pattern.
+    function explorerBtn() {
+      var js = (window.DSA_SOLUTION_INDEX || []).filter(function (j) { return j.pattern === slug; });
+      if (js.length === 1) return '<a class="btn" href="solution-explorer.html?problem=' + js[0].id + '" title="Brute force → better → optimal, step by step">🧩 ' + js[0].title + ' journey</a>';
+      return '<a class="btn" href="solution-explorer.html?pattern=' + slug + '" title="Brute force → better → optimal, step by step">🧩 Solution Explorer' + (js.length ? ' (' + js.length + ')' : '') + '</a>';
+    }
+    // Revision Planner: schedule status for this pattern.
+    function revisionBtn() {
+      if (!window.DSARevision) return "";
+      var info = DSARevision.info(slug);
+      if (!info) return '<button class="btn" id="b-learn" title="Add to the spaced-revision schedule (first recall tomorrow)">📌 Mark learned</button>';
+      var n = DSARevision.diffDays(DSARevision.today(), info.rec.nextReviewAt);
+      var when = n < 0 ? "overdue" : n === 0 ? "due today" : n === 1 ? "tomorrow" : "in " + n + "d";
+      return info.due
+        ? '<a class="btn primary" href="revision-planner.html?session=' + slug + '" title="Start a recall session">🔁 Revise now (' + when + ')</a>'
+        : '<a class="btn" href="revision-planner.html#card/' + slug + '" title="Next spaced revision">🔁 Next revision ' + when + '</a>';
     }
 
     function loadAndRender() {

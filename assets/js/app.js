@@ -28,6 +28,7 @@
       '<div class="search-results" id="search-results"></div>' +
       '</div>' +
       '<div class="grow"></div>' +
+      revisionTopbarBtn() +
       '<a class="btn" href="pattern-selector.html" title="Pattern Selector">🧭 Selector</a>' +
       '<a class="btn" href="index.html" title="All handbooks">⌂ zariya.in</a>' +
       '<div class="theme-switch" id="theme-switch"></div>';
@@ -41,6 +42,17 @@
       if (sb) sb.classList.toggle("open");
       if (scrim) scrim.classList.toggle("show");
     });
+  }
+
+  /* ---------------- Revision badge (only on pages that load srs.js) ---------------- */
+  function dueCount() {
+    try { return window.DSARevision ? window.DSARevision.stats().dueToday : 0; } catch (e) { return 0; }
+  }
+  function revisionTopbarBtn() {
+    if (!window.DSARevision) return "";
+    var due = dueCount();
+    return '<a class="btn tb-extra" href="revision-planner.html" title="Revision Planner' + (due ? " — " + due + " due today" : "") + '">🔁 Revise' +
+      (due ? ' <span class="lx-count">' + due + '</span>' : '') + '</a>';
   }
 
   /* ---------------- Sidebar ---------------- */
@@ -75,7 +87,10 @@
       html += "</div></div>";
     });
 
+    var due = dueCount();
     html += '<div style="margin-top:18px;padding:0 8px">' +
+      '<a class="nav-link" href="solution-explorer.html">🧩 Solution Explorer</a>' +
+      '<a class="nav-link" href="revision-planner.html">🔁 Revision Planner' + (due ? '<span class="lx-count" title="Patterns due for revision">' + due + '</span>' : '') + '</a>' +
       '<a class="nav-link" href="daily-practice.html">🎯 Daily Practice</a>' +
       '<a class="nav-link" href="journey.html">📅 30-Day Journey</a>' +
       '<a class="nav-link" href="night-revision.html">🌙 Night Revision</a>' +
@@ -136,6 +151,7 @@
       buildSidebar(activeSlug);
       backToTop();
       if (window.DSAProgress) window.DSAProgress.onChange(function () { buildSidebar(activeSlug); });
+      if (window.DSARevision) window.DSARevision.onChange(function () { buildSidebar(activeSlug); });
     },
     loadContent: loadContent,
     neighbors: function (slug) {

@@ -34,7 +34,16 @@
       return { p: p, score: total, hits: allHits };
     }).filter(function (r) { return r.score > 0; });
     results.sort(function (a, b) { return b.score - a.score || a.p.id - b.p.id; });
-    return results.slice(0, 12);
+    results = results.slice(0, 12);
+    // Solution Explorer journeys (when the catalog is loaded on this page).
+    var ql = q.toLowerCase();
+    (window.DSA_SOLUTION_INDEX || []).forEach(function (j) {
+      var hay = (j.title + " " + (j.leetcode || "")).toLowerCase();
+      if (terms.every(function (t) { return hay.indexOf(t.toLowerCase()) !== -1; }) || String(j.leetcode) === ql) {
+        results.unshift({ journey: j, p: { slug: "", id: j.leetcode || "", name: j.title, category: "🧩 Solution Explorer", level: j.difficulty }, score: 99, hits: ["brute → optimal journey"] });
+      }
+    });
+    return results.slice(0, 14);
   }
 
   function hl(text, q) {
@@ -53,7 +62,7 @@
 
     function close() { box.classList.remove("open"); box.innerHTML = ""; active = -1; }
 
-    function go(slug) { window.location.href = "pattern.html?p=" + slug; }
+    function go(slug, href) { window.location.href = href || ("pattern.html?p=" + slug); }
 
     function renderResults(q) {
       current = search(q);
@@ -64,13 +73,14 @@
       }
       box.innerHTML = current.map(function (r, idx) {
         var firstHit = r.hits[0] ? " · " + r.hits[0] : "";
-        return '<a class="sr-item" data-slug="' + r.p.slug + '" data-idx="' + idx + '">' +
-          '<div class="sr-title">' + String(r.p.id).padStart(2, "0") + ". " + hl(r.p.name, q) + "</div>" +
+        var href = r.journey ? "solution-explorer.html?problem=" + r.journey.id : "";
+        return '<a class="sr-item" data-slug="' + r.p.slug + '" data-href="' + href + '" data-idx="' + idx + '">' +
+          '<div class="sr-title">' + (r.journey ? "🧩 " + (r.p.id ? r.p.id + ". " : "") : String(r.p.id).padStart(2, "0") + ". ") + hl(r.p.name, q) + "</div>" +
           '<div class="sr-meta">' + r.p.category + " · " + r.p.level + firstHit + "</div></a>";
       }).join("");
       box.classList.add("open");
       box.querySelectorAll(".sr-item").forEach(function (el) {
-        el.addEventListener("click", function () { go(el.dataset.slug); });
+        el.addEventListener("click", function () { go(el.dataset.slug, el.dataset.href); });
       });
     }
 
@@ -81,8 +91,8 @@
       if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, items.length - 1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(active - 1, 0); }
       else if (e.key === "Enter") {
-        if (active >= 0 && items[active]) go(items[active].dataset.slug);
-        else if (current[0]) go(current[0].p.slug);
+        if (active >= 0 && items[active]) go(items[active].dataset.slug, items[active].dataset.href);
+        else if (current[0]) go(current[0].p.slug, current[0].journey ? "solution-explorer.html?problem=" + current[0].journey.id : "");
         return;
       } else if (e.key === "Escape") { close(); input.blur(); return; }
       items.forEach(function (it, i) { it.classList.toggle("active", i === active); });

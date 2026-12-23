@@ -62,6 +62,8 @@ DSA-Patterns-Handbook/
 ├── pattern.html            # Single template that renders any pattern (?p=<slug>)
 ├── daily-practice.html     # N LeetCode questions per day (you choose N); done = submitted code, stored locally
 ├── pattern-selector.html   # Interactive decision tree → recommended pattern
+├── solution-explorer.html  # Brute → Better → Optimal journeys (?problem=<id>, ?pattern=<slug>)
+├── revision-planner.html   # Spaced-repetition Revision Planner (#today #patterns #week #analytics #related #settings, ?session=<slug>)
 ├── view.html               # Styled viewer for roadmap & resource markdown
 ├── README.md
 ├── assets/
@@ -72,6 +74,12 @@ DSA-Patterns-Handbook/
 │       ├── app.js            # Shared chrome: top bar, sidebar, nav, content loader
 │       ├── search.js         # Search by name / LeetCode # / keyword / concept
 │       ├── progress.js       # LocalStorage: completed / bookmarked / revision
+│       ├── srs.js            # Spaced-repetition engine (localStorage "dsa-revision"); syncs mastery into progress.js
+│       ├── revision-content.js # Builds revision cards from each pattern's markdown (no duplicated content)
+│       ├── revision-planner.js # Revision Planner UI
+│       ├── pattern-relations.js # "Related Patterns" data: confusable pairs + how to choose
+│       ├── solution-explorer.js # Solution Explorer UI
+│       ├── solutions/        # GENERATED journeys: index.js (catalog), registry.js (loader), <id>.js
 │       ├── daily.js          # Daily Practice engine: N problems/day, carry-over, code submissions store
 │       ├── journey.js        # 30-Day Journey engine (problems, XP, streaks)
 │       ├── theme.js          # Light / Dark / Auto theme manager
@@ -123,6 +131,11 @@ Instead of 100 hand-built HTML files, a **single `pattern.html`** renders any pa
 
 ---
 
+### 🧩 Solution Explorer + 🔁 Revision Planner
+
+- **Solution Explorer** — for each problem: statement, pattern identification, then Brute Force → Better → Optimal. Each step covers the goal, intuition, numbered algorithm, correctness argument, visual step-through, dry run, complexity and how it's calculated, the bottleneck and how to remove it. Code switches between Go / Python / Java / C++ (the choice is remembered). Also includes a comparison table with rough step counts, an **Interview Thinking Process** script, and how to spot the pattern in new questions. When no honest intermediate approach exists, the "Better" step says so and explains why instead of inventing one.
+- **Revision Planner** — learn a pattern → mark it learned (or Mark Complete) → recall sessions after 1 → 3 → 7 → 14 → 30 → 60 days. Each session has 4 steps: recall the pattern, recall the algorithm, solve a rotating LeetCode problem, then rate Again/Hard/Good/Easy. The rating adapts the next gap, and weak patterns come back sooner. Also: dashboard, weekly plan with a daily cap, analytics with **Your Weakest Patterns**, Related Patterns, configurable schedule, and JSON backup/restore. "Mastered" is earned only through rated sessions.
+
 ## 🎯 Who it's for
 SWE / Senior / Staff / FAANG interview candidates and competitive programmers who want **systematic pattern mastery** — the ability to recognize and solve *unseen* problems.
 
@@ -131,7 +144,8 @@ Start at **[Pattern 01 · Frequency Counter](pattern.html?p=01-frequency-counter
 ---
 
 ## 🛠️ Maintenance scripts
-- `tools/build_content.py` — rebuild `assets/js/content.js` from `markdown/*.md`.
+- `tools/build_content.py` — rebuild `assets/js/content.js` from `markdown/*.md`. **Run it after editing any pattern markdown** — `file://` visitors only see what is embedded.
+- `node tools/solutions/build.js --run` — lint every Solution Explorer journey in `tools/solutions/src/*.md`, compile and run every approach in Go, Python, Java and C++ against its test harness, then emit `assets/js/solutions/`. Authoring rules: `tools/solutions/AUTHORING.md`.
 - `tools/gen_patterns.py` — regenerate family-templated pattern scaffolds from the manifest.
 
 *Hand-authored patterns are protected from regeneration via the `PROTECT` set in `gen_patterns.py`.*

@@ -7,6 +7,7 @@
   <meta name="description" content="The most comprehensive DSA pattern handbook: 100 patterns, recognition signals, Go/Python/Java/C++ templates, complexity, and LeetCode sets for FAANG & competitive programming.">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/journey.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
   <link rel="icon" type="image/png" href="assets/images/03_favicon.png">
   <script>(function(){var m=localStorage.getItem("dsa-theme")||"auto";var d=m==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme",d);})();</script>
 </head>
@@ -29,6 +30,8 @@
         </div>
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn primary" href="daily-practice.html">🎯 Daily Practice</a>
+          <a class="btn" href="solution-explorer.html">🧩 Solution Explorer</a>
+          <a class="btn" href="revision-planner.html">🔁 Revision Planner</a>
           <a class="btn" href="journey.html">📅 Start 30-Day Journey</a>
           <a class="btn" href="pattern.html?p=01-frequency-counter">▶ Pattern 01</a>
           <a class="btn" href="pattern-selector.html">🧭 Which pattern do I need?</a>
@@ -39,6 +42,7 @@
       <!-- Today's Plan banner (30-Day Journey) -->
       <section id="today-plan"></section>
       <section id="daily-strip"></section>
+      <section id="revision-strip"></section>
 
       <!-- Progress dashboard -->
       <h2 class="section-title" id="dashboard"><span class="bar"></span>Your Progress Dashboard</h2>
@@ -60,7 +64,7 @@
 
       <!-- Quick revision -->
       <h2 class="section-title"><span class="bar"></span>Quick Revision</h2>
-      <p class="muted">Jump into any pattern's 5-minute revision card. Bookmark patterns from their pages to build a personal review list.</p>
+      <p class="muted">Jump into any pattern's 5-minute revision card. Bookmark patterns from their pages to build a personal review list — or let the <a href="revision-planner.html">Revision Planner</a> schedule recall sessions for you.</p>
       <div class="chips" id="revision-chips"></div>
     </main>
   </div>
@@ -68,10 +72,12 @@
   <script src="assets/js/patterns-data.js"></script>
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/progress.js"></script>
+  <script src="assets/js/srs.js"></script>
   <script src="assets/js/search.js"></script>
   <script src="assets/js/markdown.js"></script>
   <script src="assets/js/content.js" onerror="window.DSA_CONTENT=window.DSA_CONTENT||{}"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/solutions/index.js" onerror="window.DSA_SOLUTION_INDEX=[]"></script>
   <script src="assets/js/journey.js"></script>
   <script src="assets/js/daily.js"></script>
   <script>
@@ -92,6 +98,27 @@
         '<div class="chips" style="margin-top:8px">' + (items || '<span class="muted">No questions yet</span>') + '</div></div>' +
         '<a class="btn primary" href="daily-practice.html">' + (d.complete ? "Done for today ✓" : "Solve today\'s " + d.total) + '</a></div>';
     })();
+
+    // ---- Revision strip (Smart Revision Planner) ----
+    function renderRevisionStrip() {
+      var R = window.DSARevision, el = document.getElementById("revision-strip");
+      if (!R || !el) return;
+      var s = R.stats(), due = R.dueToday().slice(0, 4);
+      var journeys = (window.DSA_SOLUTION_INDEX || []).length;
+      var body = s.learned
+        ? (s.dueToday ? '<div class="chips" style="margin-top:8px">' + due.map(function (x) {
+            return '<a class="chip" href="revision-planner.html?session=' + x.slug + '">' + (x.overdueBy ? "⏰ " : "🔁 ") + x.pattern.name + '</a>';
+          }).join("") + (s.dueToday > due.length ? '<span class="chip">+' + (s.dueToday - due.length) + ' more</span>' : '') + '</div>'
+          : '<div class="muted" style="font-size:13.5px;margin-top:4px">Nothing due today — ' + s.mastered + ' mastered, ' + s.pending + ' in progress.</div>')
+        : '<div class="muted" style="font-size:13.5px;margin-top:4px">Learn a pattern, mark it as learned, and it comes back for recall after 1, 3, 7, 14, 30 and 60 days. ' +
+          journeys + ' guided brute → optimal journeys are in the Solution Explorer.</div>';
+      el.innerHTML = '<div class="card" style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">' +
+        '<div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">🔁 Revision · ' + s.dueToday + ' due today' +
+        (s.streak ? ' · 🔥 ' + s.streak + '-day streak' : '') + ' · ' + s.mastered + '/' + s.total + ' mastered</h3>' + body + '</div>' +
+        '<a class="btn primary" href="revision-planner.html">' + (s.dueToday ? "Start revision" : "Open planner") + '</a></div>';
+    }
+    renderRevisionStrip();
+    if (window.DSARevision) DSARevision.onChange(renderRevisionStrip);
 
     // ---- Today's Plan banner (links into the full 30-Day Journey) ----
     (function () {
@@ -196,10 +223,11 @@
       ];
       document.getElementById("top-questions").innerHTML = top.map(function (t) {
         var p = DSAApp.bySlug(t[1]);
-        return '<a class="card" href="pattern.html?p=' + t[1] + '">' +
+        var j = (window.DSA_SOLUTION_INDEX || []).filter(function (x) { return x.title === t[0] || x.title.indexOf(t[0]) === 0; })[0];
+        return '<a class="card" href="' + (j ? 'solution-explorer.html?problem=' + j.id : 'pattern.html?p=' + t[1]) + '">' +
           '<span class="badge lvl-' + (t[2] === "Easy" ? "Beginner" : t[2] === "Medium" ? "Intermediate" : "Expert") + '">' + t[2] + '</span>' +
           '<h3>' + t[0] + '</h3>' +
-          '<p>Pattern: ' + (p ? p.name : t[1]) + '</p></a>';
+          '<p>Pattern: ' + (p ? p.name : t[1]) + (j ? ' · 🧩 brute → optimal journey' : '') + '</p></a>';
       }).join("");
     })();
 

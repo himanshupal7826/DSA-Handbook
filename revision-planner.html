@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision Planner — DSA Patterns Handbook</title>
+  <meta name="description" content="Spaced-repetition revision for all 100 DSA patterns: recall sessions, adaptive scheduling, weekly plans, analytics and related-pattern comparisons.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
+  <link rel="icon" type="image/png" href="assets/images/03_favicon.png">
+  <script>(function(){var m=localStorage.getItem("dsa-theme")||"auto";var d=m==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme",d);})();</script>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="main">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div id="rp-root"><div class="spinner" role="status" aria-label="Loading"></div></div>
+      <noscript><p>The Revision Planner needs JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <script src="assets/js/patterns-data.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/srs.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/content.js" onerror="window.DSA_CONTENT=window.DSA_CONTENT||{}"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pattern-relations.js"></script>
+  <script src="assets/js/solutions/index.js" onerror="window.DSA_SOLUTION_INDEX=[]"></script>
+  <script src="assets/js/solutions/registry.js"></script>
+  <script src="assets/js/revision-content.js"></script>
+  <script>DSAApp.initChrome(null);</script>
+  <script src="assets/js/revision-planner.js"></script>
+</body>
+</html>
